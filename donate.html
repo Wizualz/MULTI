@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate — Sarvsevak Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Donate form */
+    .donate-box {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .donate-box h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .donate-box > .subtitle { color: var(--text-light); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .amount-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .amount-btn {
+      border: 2px solid #e5e5e5; background: white; border-radius: 12px;
+      padding: 14px 10px; cursor: pointer; text-align: center; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .amount-btn:hover, .amount-btn.active { border-color: var(--saffron); background: var(--saffron-pale); color: var(--saffron); }
+    .amount-btn strong { display: block; font-size: 1.05rem; }
+    .amount-btn span { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; display: block; }
+    .amount-btn.active span { color: var(--saffron); }
+
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; display: block; }
+
+    .custom-amount { position: relative; margin-bottom: 18px; }
+    .custom-amount .prefix { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-mid); font-weight: 600; }
+    .custom-amount input {
+      width: 100%; border: 2px solid #e5e5e5; border-radius: 12px;
+      padding: 14px 14px 14px 36px; font-size: 1rem; font-family: 'DM Sans', sans-serif;
+      outline: none; transition: border-color 0.2s;
+    }
+    .custom-amount input:focus { border-color: var(--saffron); }
+
+    .cause-select, .form-input {
+      width: 100%; border: 2px solid #e5e5e5; border-radius: 12px;
+      padding: 14px 16px; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+      outline: none; margin-bottom: 14px; color: var(--text-mid); background: white;
+      transition: border-color 0.2s;
+    }
+    .cause-select:focus, .form-input:focus { border-color: var(--saffron); }
+
+    .donor-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+    .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .pay-method {
+      border: 2px solid #e5e5e5; border-radius: 12px; padding: 14px;
+      text-align: center; cursor: pointer; transition: all 0.2s; background: white;
+    }
+    .pay-method:hover, .pay-method.active { border-color: var(--saffron); background: var(--saffron-pale); }
+    .pay-icon { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+    .pay-method span { font-size: 0.72rem; color: var(--text-mid); font-weight: 500; }
+
+    .upi-section {
+      background: var(--green-pale); border-radius: 14px; padding: 18px; margin-bottom: 20px;
+      text-align: center; border: 1px solid rgba(26,122,74,0.15);
+    }
+    .upi-section h4 { color: var(--green); font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .upi-id { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: 0.03em; font-family: 'Playfair Display', serif; }
+    .upi-section p { font-size: 0.78rem; color: var(--text-light); margin-top: 6px; }
+
+    .btn-donate-main {
+      width: 100%; background: var(--saffron); color: white; padding: 18px;
+      border-radius: 14px; border: none; font-size: 1rem; font-weight: 700;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 6px 25px rgba(255,107,0,0.35); margin-bottom: 14px;
+    }
+    .btn-donate-main:hover { background: #e85f00; transform: translateY(-2px); }
+
+    .tax-note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.78rem; color: var(--text-light); }
+
+    /* Sidebar info */
+    .donate-sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .impact-card {
+      background: var(--cream); border-radius: 20px; padding: 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .impact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 18px; }
+    .impact-row { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .impact-row:last-child { border: none; }
+    .impact-amount { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--saffron); min-width: 60px; }
+    .impact-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+
+    .bank-card-small {
+      background: var(--navy); border-radius: 20px; padding: 28px; color: white;
+    }
+    .bank-card-small h3 { color: var(--saffron-light); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .bank-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .bank-row:last-child { border: none; }
+    .bank-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+    .bank-value { color: white; font-weight: 600; font-size: 0.85rem; }
+
+    .trust-badges {
+      background: white; border-radius: 20px; padding: 22px 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .trust-badges h3 { font-size: 0.82rem; font-weight: 700; color: var(--text-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+    .badge-list { display: flex; flex-direction: column; gap: 10px; }
+    .badge-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-mid); }
+    .badge-icon { font-size: 1.1rem; }
+
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: white; border-radius: 24px; padding: 40px; max-width: 480px; width: 100%; text-align: center; animation: modalIn 0.3s ease; }
+    @keyframes modalIn { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+    .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 12px; }
+    .modal p { color: var(--text-light); font-size: 0.92rem; line-height: 1.7; margin-bottom: 24px; }
+    .modal-close { background: var(--saffron); color: white; border: none; padding: 14px 36px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    @media (max-width: 768px) {
+      .donate-layout { grid-template-columns: 1fr; }
+      .amount-grid { grid-template-columns: repeat(2, 1fr); }
+      .donor-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-tag">Make A Difference</span>
+    <h1>Donate & Change Lives</h1>
+    <p>Your generosity can bring hope, meals, and opportunity to someone who needs it today. Even ₹100 matters deeply.</p>
+  </div>
+</div>
+
+<!-- DONATE SECTION -->
+<section style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="donate-layout">
+
+      <!-- FORM -->
+      <div class="donate-box fade-in">
+        <h2>Make a Donation</h2>
+        <p class="subtitle">Select your amount and cause. All donations are fully transparent and receipted.</p>
+
+        <div class="amount-grid">
+          <div class="amount-btn active" onclick="selectAmount(this, '100')"><strong>₹100</strong><span>Feed a person</span></div>
+          <div class="amount-btn" onclick="selectAmount(this, '500')"><strong>₹500</strong><span>Books for child</span></div>
+          <div class="amount-btn" onclick="selectAmount(this, '1000')"><strong>₹1,000</strong><span>Medical kit</span></div>
+          <div class="amount-btn" onclick="selectAmount(this, '5000')"><strong>₹5,000</strong><span>Transform a life</span></div>
+        </div>
+
+        <div class="custom-amount">
+          <span class="prefix">₹</span>
+          <input type="number" id="customAmount" placeholder="Enter custom amount" value="100" min="1" />
+        </div>
+
+        <select class="cause-select">
+          <option value="">🌟 Select a cause (optional — or donate where needed most)</option>
+          <option>🍱 Food Support for the Hungry</option>
+          <option>🏥 Medical Assistance</option>
+          <option>📚 Education Support</option>
+          <option>🤝 Orphans & Widows</option>
+          <option>👩 Women Empowerment</option>
+          <option>🌊 Emergency Relief</option>
+          <option>👴 Old Age Support</option>
+          <option>💧 Clean Water & Hygiene</option>
+          <option>👕 Free Clothing Distribution</option>
+          <option>💼 Skill Development</option>
+          <option>🩸 Blood Donation & Health Camps</option>
+          <option>🐾 Animal Welfare</option>
+        </select>
+
+        <div class="donor-fields">
+          <input class="form-input" type="text" placeholder="Your Full Name" style="margin-bottom:0"/>
+          <input class="form-input" type="tel" placeholder="Phone Number" style="margin-bottom:0"/>
+          <input class="form-input" type="email" placeholder="Email Address" style="margin-bottom:0"/>
+          <input class="form-input" type="text" placeholder="PAN (for 80G receipt)" style="margin-bottom:0"/>
+        </div>
+
+        <label class="form-label" style="margin-top:6px;">Choose Payment Method</label>
+        <div class="payment-methods">
+          <div class="pay-method active" onclick="selectPayment(this,'upi')">
+            <span class="pay-icon">📱</span><span>UPI / QR</span>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'bank')">
+            <span class="pay-icon">🏦</span><span>Net Banking</span>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'card')">
+            <span class="pay-icon">💳</span><span>Card</span>
+          </div>
+        </div>
+
+        <div class="upi-section" id="paymentInfo">
+          <h4>📱 Pay via UPI</h4>
+          <div class="upi-id">sarvsevak@upi</div>
+          <p>Scan QR or type UPI ID. Mention your name in the payment remarks.</p>
+        </div>
+
+        <button class="btn-donate-main" onclick="handleDonate()">❤ Donate Now — Make a Difference</button>
+        <p class="tax-note">🔒 Secure · 80G Tax Benefits · 100% funds reach beneficiaries</p>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="donate-sidebar fade-in">
+        <div class="impact-card">
+          <h3>💡 What Your Donation Does</h3>
+          <div class="impact-row"><span class="impact-amount">₹100</span><span class="impact-desc">Feeds one person a full nutritious meal for the day</span></div>
+          <div class="impact-row"><span class="impact-amount">₹250</span><span class="impact-desc">Provides medicine to a patient in need for a week</span></div>
+          <div class="impact-row"><span class="impact-amount">₹500</span><span class="impact-desc">Buys books and stationery for a child for a month</span></div>
+          <div class="impact-row"><span class="impact-amount">₹1,000</span><span class="impact-desc">Covers a medical consultation + diagnostics for one patient</span></div>
+          <div class="impact-row"><span class="impact-amount">₹2,500</span><span class="impact-desc">Clothes a family of 4 for the winter season</span></div>
+          <div class="impact-row"><span class="impact-amount">₹5,000</span><span class="impact-desc">Sponsors a child's full education expenses for a term</span></div>
+        </div>
+
+        <div class="bank-card-small">
+          <h3>🏦 Direct Bank Transfer</h3>
+          <div class="bank-row"><span class="bank-label">Account Name</span><span class="bank-value">Sarvsevak Foundation</span></div>
+          <div class="bank-row"><span class="bank-label">Account No.</span><span class="bank-value">XXXXXXXXXXXXXXXX</span></div>
+          <div class="bank-row"><span class="bank-label">IFSC Code</span><span class="bank-value">XXXX0XXXXXX</span></div>
+          <div class="bank-row"><span class="bank-label">Bank</span><span class="bank-value">State Bank of India</span></div>
+          <div class="bank-row"><span class="bank-label">UPI ID</span><span class="bank-value">sarvsevak@upi</span></div>
+          <div class="bank-row"><span class="bank-label">GPay</span><span class="bank-value">sarvsevak@okaxis</span></div>
+          <div class="bank-row"><span class="bank-label">PhonePe</span><span class="bank-value">sarvsevak@ybl</span></div>
+        </div>
+
+        <div class="trust-badges">
+          <h3>Why Donate With Us</h3>
+          <div class="badge-list">
+            <div class="badge-item"><span class="badge-icon">✅</span> Registered NGO under Indian law</div>
+            <div class="badge-item"><span class="badge-icon">🧾</span> 80G Tax Exemption Certificate issued</div>
+            <div class="badge-item"><span class="badge-icon">🔍</span> 100% transparent fund utilization</div>
+            <div class="badge-item"><span class="badge-icon">📊</span> Regular impact reports to donors</div>
+            <div class="badge-item"><span class="badge-icon">🔒</span> Secure payments — no data shared</div>
+            <div class="badge-item"><span class="badge-icon">❤</span> Every rupee goes to beneficiaries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="thankModal">
+  <div class="modal">
+    <div style="font-size:4rem;margin-bottom:16px;">🙏</div>
+    <h2>Thank You!</h2>
+    <p>Your generous donation makes a real difference. We will send a receipt to your email and keep you updated on the impact of your contribution. Jai Hind! 🇮🇳</p>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function selectAmount(el, val) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('customAmount').value = val;
+  }
+
+  function selectPayment(el, type) {
+    document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    const info = document.getElementById('paymentInfo');
+    if (type === 'upi') {
+      info.innerHTML = `<h4>📱 Pay via UPI</h4><div class="upi-id">sarvsevak@upi</div><p>Scan QR or type UPI ID. Mention your name in payment remarks.</p>`;
+    } else if (type === 'bank') {
+      info.innerHTML = `<h4>🏦 Net Banking / NEFT</h4><div class="upi-id">IFSC: XXXX0XXXXXX</div><p>Account: Sarvsevak Foundation · Bank: State Bank of India</p>`;
+    } else {
+      info.innerHTML = `<h4>💳 Card Payment</h4><div class="upi-id">Coming Soon</div><p>Please use UPI or Net Banking for now. Card payments will be available shortly.</p>`;
+    }
+  }
+
+  function handleDonate() {
+    const amount = document.getElementById('customAmount').value;
+    if (!amount || amount <= 0) { alert('Please enter a valid donation amount.'); return; }
+    document.getElementById('thankModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('thankModal').classList.remove('open');
+  }
+</script>
+</body>
+</html>

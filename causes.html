@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Causes — Sarvsevak Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .causes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .cause-card {
+      border-radius: 22px; overflow: hidden; background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s; position: relative;
+    }
+    .cause-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+    .cause-card-top { padding: 32px 28px 24px; position: relative; }
+    .cause-emoji { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .cause-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cause-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+    .cause-card-footer {
+      padding: 18px 28px 24px; border-top: 1px solid rgba(0,0,0,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cause-link { color: var(--saffron); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 5px; transition: gap 0.2s; }
+    .cause-link:hover { gap: 10px; }
+    .cause-color-bar { position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 4px 0 0 4px; }
+    .cause-tag { font-size: 0.72rem; color: var(--text-light); font-weight: 500; background: rgba(0,0,0,0.05); padding: 3px 10px; border-radius: 20px; }
+
+    .filter-bar {
+      background: white; border-radius: 60px; padding: 8px;
+      display: inline-flex; gap: 6px; margin-bottom: 48px;
+      border: 1px solid rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 50px; border: none; background: transparent;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { background: var(--saffron-pale); color: var(--saffron); }
+    .filter-btn.active { background: var(--saffron); color: white; font-weight: 600; }
+
+    @media (max-width: 768px) { .causes-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) { .causes-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-tag">What We Do</span>
+    <h1>Our 12 Welfare Programs</h1>
+    <p>From feeding the hungry to educating children, from medical aid to animal welfare — every cause matters, every rupee counts.</p>
+  </div>
+</div>
+
+<!-- CAUSES SECTION -->
+<section style="background:white;">
+  <div class="section-inner">
+    <div style="text-align:center;" class="fade-in">
+      <div class="filter-bar">
+        <button class="filter-btn active">All Programs</button>
+        <button class="filter-btn">Food & Water</button>
+        <button class="filter-btn">Health</button>
+        <button class="filter-btn">Education</button>
+        <button class="filter-btn">Social Welfare</button>
+        <button class="filter-btn">Emergency</button>
+      </div>
+    </div>
+
+    <div class="causes-grid">
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#FF6B00"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🍱</span>
+          <h3>Food Support</h3>
+          <p>We provide daily cooked meals and dry ration kits to hungry individuals — including homeless people, daily wage workers, and underprivileged families struggling to make ends meet. No one should sleep hungry.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Food Security</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#e63946"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🏥</span>
+          <h3>Medical Assistance</h3>
+          <p>We support financially struggling patients with medicines, surgery costs, hospital bills, diagnostic tests, and emergency medical care. Health should not depend on wealth.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Healthcare</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#1A7A4A"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">📚</span>
+          <h3>Education Support</h3>
+          <p>We empower underprivileged children with school fee assistance, scholarships, books, uniforms, stationery, and career mentorship so every child can dream and achieve.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Education</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#7b2d8b"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🤝</span>
+          <h3>Orphans & Widows</h3>
+          <p>We provide daily necessities, educational opportunities, emotional support, and financial assistance to orphaned children and widows who have no other support system.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Social Welfare</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#e91e63"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">👩</span>
+          <h3>Women Empowerment</h3>
+          <p>Vocational training, skill development programs, digital literacy, and employment linkage to help women become financially independent and confident contributors to society.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Empowerment</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#2196f3"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🌊</span>
+          <h3>Emergency Relief</h3>
+          <p>Immediate, on-ground relief during natural disasters like floods and fires, as well as health emergencies — distributing food, water, medicines, clothes, and essential supplies.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Disaster Relief</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#ff9800"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">👴</span>
+          <h3>Old Age Support</h3>
+          <p>We provide essential food, medicines, companionship, and care programs for elderly individuals — especially those abandoned, alone, or living in poverty without family support.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Elder Care</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#00bcd4"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">💧</span>
+          <h3>Clean Water & Hygiene</h3>
+          <p>Promoting safe drinking water access, sanitation facilities, hygiene awareness drives, and menstrual health education in poor and rural communities across India.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Health & WASH</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#795548"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">👕</span>
+          <h3>Free Clothing</h3>
+          <p>Seasonal clothing drives providing garments, blankets, footwear, and school uniforms to underprivileged families, homeless individuals, and children in need of basic dignity.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Basic Needs</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#607d8b"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">💼</span>
+          <h3>Skill Development</h3>
+          <p>Vocational training, career guidance sessions, resume building, interview preparation, and employment linkage for youth and the unemployed to become self-sufficient.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Employment</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#f44336"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🩸</span>
+          <h3>Blood Donation & Health Camps</h3>
+          <p>Organizing blood donation drives, free medical checkups, eye camps, dental camps, and health awareness programs for communities that lack access to medical facilities.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Healthcare</span>
+        </div>
+      </div>
+
+      <div class="cause-card fade-in">
+        <div class="cause-color-bar" style="background:#4caf50"></div>
+        <div class="cause-card-top">
+          <span class="cause-emoji">🐾</span>
+          <h3>Animal Welfare</h3>
+          <p>Daily feeding drives for stray animals, rescue and rehabilitation support, medical treatment for injured animals, and community awareness campaigns about animal rights.</p>
+        </div>
+        <div class="cause-card-footer">
+          <a href="donate.html" class="cause-link">Donate Now →</a>
+          <span class="cause-tag">Animal Welfare</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:56px;" class="fade-in">
+      <p style="color:var(--text-light); margin-bottom:20px; font-size:1rem;">Every cause needs your support. Even ₹100 makes a real difference.</p>
+      <a href="donate.html" class="btn-primary" style="font-size:1rem; padding:17px 40px;">❤ Donate to Any Cause</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-strip-inner">
+    <div class="impact-item"><div class="impact-num">10,000+</div><div class="impact-label">Meals Provided</div></div>
+    <div class="impact-item"><div class="impact-num">500+</div><div class="impact-label">Children Supported</div></div>
+    <div class="impact-item"><div class="impact-num">200+</div><div class="impact-label">Medical Cases Aided</div></div>
+    <div class="impact-item"><div class="impact-num">12</div><div class="impact-label">Active Programs</div></div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Filter buttons (visual only)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

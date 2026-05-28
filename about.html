@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Sarvsevak Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Mission section */
+    .mission { background: var(--cream); }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .mission-img-box {
+      width: 100%; aspect-ratio: 1/1; border-radius: 30px;
+      background: linear-gradient(135deg, var(--saffron-pale) 0%, #fff8f0 50%, var(--green-pale) 100%);
+      display: flex; align-items: center; justify-content: center; padding: 32px; position: relative;
+    }
+    .mission-img-box img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 16px 48px rgba(255,107,0,0.22)); animation: floatLogo 4s ease-in-out infinite; }
+    @keyframes floatLogo { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .mission-badge {
+      position: absolute; bottom: 16px; right: 16px;
+      background: var(--navy); color: white; padding: 16px 18px;
+      border-radius: 20px; text-align: center; box-shadow: 0 10px 40px rgba(13,27,42,0.3);
+    }
+    .mission-badge strong { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--saffron); display: block; }
+    .mission-badge span { font-size: 0.75rem; opacity: 0.7; }
+    .mission-points { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .mission-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: var(--text-mid); line-height: 1.6; }
+    .mission-points li::before {
+      content: '✓'; background: var(--green); color: white;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* Values */
+    .values { background: white; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .value-card {
+      background: var(--cream); border-radius: 22px; padding: 32px 28px;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .value-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .value-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .value-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .value-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+
+    /* How It Works */
+    .how { background: var(--cream); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 52px; position: relative; }
+    .steps-grid::before {
+      content: ''; position: absolute;
+      top: 40px; left: 12.5%; right: 12.5%;
+      height: 2px; background: linear-gradient(90deg, var(--saffron), var(--green)); z-index: 0;
+    }
+    .step-card { text-align: center; position: relative; z-index: 1; }
+    .step-num {
+      width: 80px; height: 80px; border-radius: 50%; background: white;
+      border: 3px solid var(--saffron);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--saffron);
+      margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(255,107,0,0.15);
+    }
+    .step-card h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step-card p { font-size: 0.83rem; color: var(--text-light); line-height: 1.6; }
+
+    /* Team */
+    .team { background: white; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .team-card {
+      background: var(--cream); border-radius: 22px; padding: 36px 28px;
+      text-align: center; border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .team-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 700; color: white;
+      margin: 0 auto 16px;
+    }
+    .team-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .team-card .role { color: var(--saffron); font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
+    .team-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; }
+
+    /* Stats section */
+    .stats-section { background: var(--navy); padding: 80px 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
+    .stat-big { color: white; }
+    .stat-big-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--saffron); line-height: 1; }
+    .stat-big-label { font-size: 0.9rem; color: rgba(255,255,255,0.65); margin-top: 8px; }
+
+    @media (max-width: 768px) {
+      .mission-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid::before { display: none; }
+      .team-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-tag">Who We Are</span>
+    <h1>About Sarvsevak Foundation</h1>
+    <p>Born from a desire to serve — we are a team of dedicated individuals committed to reducing suffering and spreading compassion across India.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="section-inner">
+    <div class="mission-grid">
+      <div class="fade-in" style="position:relative;">
+        <div class="mission-img-box">
+          <img src="https://cdn.shopify.com/s/files/1/0852/4565/7363/files/LOGO_SVG.svg?v=1779867011" alt="Sarvsevak Foundation" onerror="this.style.display='none'"/>
+        </div>
+        <div class="mission-badge">
+          <strong>Est.</strong>
+          <span>Sarvsevak<br>Foundation</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <span class="section-tag">Our Mission</span>
+        <h2 class="section-title">Every Life Deserves Dignity & Hope</h2>
+        <p class="section-sub">We believe that every human being — regardless of their circumstances — deserves access to basic needs, care, and opportunity. Our foundation works tirelessly across communities to make that belief a reality.</p>
+        <ul class="mission-points">
+          <li>No one should sleep hungry — we provide daily meals to the poor and homeless</li>
+          <li>Healthcare is a right, not a privilege — we support patients who can't afford treatment</li>
+          <li>Every child deserves education — we fund scholarships and study materials</li>
+          <li>We stand with orphans, widows, the elderly, and the marginalized</li>
+          <li>100% transparent — every rupee donated is accounted for and used responsibly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-big fade-in"><div class="stat-big-num">10,000+</div><div class="stat-big-label">Meals Provided</div></div>
+      <div class="stat-big fade-in"><div class="stat-big-num">500+</div><div class="stat-big-label">Children Educated</div></div>
+      <div class="stat-big fade-in"><div class="stat-big-num">200+</div><div class="stat-big-label">Medical Cases Aided</div></div>
+      <div class="stat-big fade-in"><div class="stat-big-num">12</div><div class="stat-big-label">Active Programs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="section-inner">
+    <div class="fade-in" style="text-align:center;">
+      <span class="section-tag">What Drives Us</span>
+      <h2 class="section-title">Our Core Values</h2>
+      <p class="section-sub" style="margin:0 auto;">These principles guide every decision, every program, and every rupee we spend.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-in">
+        <span class="value-icon">🤲</span>
+        <h3>Seva (Selfless Service)</h3>
+        <p>We serve without expectation of reward. Every volunteer and team member is driven by the joy of giving, not personal gain.</p>
+      </div>
+      <div class="value-card fade-in">
+        <span class="value-icon">🔍</span>
+        <h3>Transparency</h3>
+        <p>Every rupee donated is tracked, accounted for, and reported. We publish regular updates so donors know exactly how their money is used.</p>
+      </div>
+      <div class="value-card fade-in">
+        <span class="value-icon">🏡</span>
+        <h3>Community First</h3>
+        <p>We work closely with local communities to understand their needs, ensuring our programs create genuine, lasting impact.</p>
+      </div>
+      <div class="value-card fade-in">
+        <span class="value-icon">⚡</span>
+        <h3>Swift Action</h3>
+        <p>In emergencies and daily crises alike, we believe in acting fast. Lives can't wait — and neither do we.</p>
+      </div>
+      <div class="value-card fade-in">
+        <span class="value-icon">🌱</span>
+        <h3>Sustainability</h3>
+        <p>We don't just provide aid — we build skills, confidence, and opportunities that help people thrive long after our intervention.</p>
+      </div>
+      <div class="value-card fade-in">
+        <span class="value-icon">🤝</span>
+        <h3>Inclusivity</h3>
+        <p>We serve everyone — regardless of caste, religion, or background. Every human life has equal dignity and worth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-tag">Simple Process</span>
+      <h2 class="section-title">How Your Donation Works</h2>
+      <p class="section-sub" style="margin:0 auto;">From your contribution to real impact — every rupee is traced and reported.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <div class="step-num">1</div>
+        <h4>Choose a Cause</h4>
+        <p>Select the program you want to support — food, education, medical aid, or any of our 12 initiatives.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">2</div>
+        <h4>Pick an Amount</h4>
+        <p>Donate any amount — ₹100 can feed a family. ₹500 can fund a child's books for a month.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">3</div>
+        <h4>Pay Securely</h4>
+        <p>Pay via UPI, Net Banking, or Bank Transfer. Receive instant confirmation and 80G receipt.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">4</div>
+        <h4>See Impact</h4>
+        <p>Get regular updates on how your donation is creating real change in the lives of those you helped.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-inner">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-tag">The People Behind</span>
+      <h2 class="section-title">Our Dedicated Team</h2>
+      <p class="section-sub" style="margin:0 auto;">A group of passionate individuals giving their time, skills, and hearts to this mission.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-avatar" style="background:var(--saffron)">S</div>
+        <h3>Founder & Director</h3>
+        <p class="role">Vision & Leadership</p>
+        <p>Founded Sarvsevak Foundation with a vision to serve the most vulnerable. Oversees all programs and ensures complete transparency.</p>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar" style="background:var(--green)">M</div>
+        <h3>Program Manager</h3>
+        <p class="role">Operations & Outreach</p>
+        <p>Manages the on-ground execution of all 12 welfare programs — from food drives to medical camps to education support.</p>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar" style="background:var(--navy)">V</div>
+        <h3>Finance Head</h3>
+        <p class="role">Accounts & Compliance</p>
+        <p>Ensures complete financial transparency, manages donor receipts, 80G certification, and publishes regular fund utilization reports.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;" class="fade-in">
+      <p style="color:var(--text-light);margin-bottom:18px;">Want to volunteer or join our team?</p>
+      <a href="contact.html" class="btn-primary">Get Involved →</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
